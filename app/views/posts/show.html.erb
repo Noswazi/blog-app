@@ -8,3 +8,25 @@
 
   <%= button_to "Destroy this post", @post, method: :delete %>
 </div>
+
+<h2>Comments</h2>
+<% @post.comments.each do |comment| %>
+  <p>
+    <%= comment.body %>
+    |
+    <%= link_to 'Delete', [comment.post, comment],
+        data: { turbo_method: :delete, confirm: 'Are you sure?' } %>
+  </p>
+<% end %>
+
+<h3>Add a comment:</h3>
+<%= form_with(model: [@post, @post.comments.build], local: true) do |form| %>
+  <p>
+    <%= form.label :body %><br>
+    <%= form.text_area :body %>
+  </p>
+  <p>
+    <%= form.submit %>
+  </p>
+<% end %>
+
