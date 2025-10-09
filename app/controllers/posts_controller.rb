@@ -1,4 +1,6 @@
 class PostsController < ApplicationController
+  before_action :authenticate_user!, except: [:index, :show]
+
   before_action :set_post, only: %i[ show edit update destroy ]
 
   # GET /posts or /posts.json
@@ -68,3 +70,13 @@ class PostsController < ApplicationController
       params.expect(post: [ :title, :body ])
     end
 end
+
+def create
+  @post = current_user.posts.build(post_params)
+  if @post.save
+    redirect_to @post, notice: "Post was successfully created."
+  else
+    render :new
+  end
+end
+
